@@ -1,46 +1,86 @@
+<div align="center">
+
 # Open Karawang
 
-**Karawang Open Data & Civic API** (`open-karawang` / `karawang-api`) — Repositori data terbuka terstruktur (JSON, CSV, GeoJSON, dan REST API) serta portal visualisasi publik untuk Kabupaten Karawang.
+**Karawang Open Data & Civic API**
 
-Proyek ini mengubah data publik yang sebelumnya tersebar di berbagai dokumen PDF BPS, situs dinas, dan peta non-standar menjadi infrastruktur data yang siap pakai bagi developer, peneliti, mahasiswa, dan masyarakat umum.
+[![Status](https://img.shields.io/badge/Status-v1.0%20Alpha-059669?style=for-the-badge)](https://github.com/Karawang-Dev/open-karawang)
+[![License](https://img.shields.io/badge/License-MIT-2563EB?style=for-the-badge)](https://github.com/Karawang-Dev/open-karawang)
+[![Maintained by](https://img.shields.io/badge/Maintained%20by-KarawangDev-181717?style=for-the-badge&logo=github)](https://github.com/Karawang-Dev)
+
+Repositori data terbuka terstruktur (`JSON`, `CSV`, `GeoJSON`, dan `REST API`) serta portal visualisasi publik untuk Kabupaten Karawang.
+
+[Dokumentasi Blueprint](./docs/00-index.md) · [Struktur Dataset](./docs/04-database-schema.md) · [Roadmap](./docs/06-implementation-roadmap.md)
+
+</div>
 
 ---
 
-## Cakupan Data
+## Mengapa Open Karawang?
 
-- **Administrasi & Spasial**: 30 Kecamatan dan 309 Desa/Kelurahan lengkap dengan kode pos dan batas wilayah (GeoJSON ringan).
-- **Kawasan Industri**: Direktori kawasan industri utama (KIIC, Suryacipta, KIM, KNIC, dll.) beserta daftar perusahaan dan sektornya.
-- **Fasilitas Publik & Kebencanaan**: Lokasi Puskesmas, Rumah Sakit, sekolah, titik rawan banjir DAS Citarum/Cibeet, serta stasiun KRL/KAI.
+Data publik Kabupaten Karawang (batas wilayah, kawasan industri, fasilitas kesehatan, titik rawan banjir, dan transportasi) selama ini tersebar di berbagai PDF BPS, situs dinas, dan peta non-standar. **Open Karawang** menyatukannya ke dalam satu repositori yang bersih, tervalidasi, dan siap pakai untuk developer, mahasiswa, maupun peneliti.
 
 ---
 
-## Struktur Repositori
+## Cakupan Dataset
+
+| Kategori | Cakupan | Format | Status |
+| :--- | :--- | :--- | :--- |
+| **Administrasi** | 30 Kecamatan, 309 Desa/Kelurahan, Kode Pos | `JSON`, `GeoJSON` | Sampel Awal |
+| **Kawasan Industri** | KIIC, Suryacipta, KIM, KNIC, & Perusahaan | `JSON`, `CSV` | Sampel Awal |
+| **Fasilitas Publik** | RS, Puskesmas, Sekolah, Stasiun KRL/KAI | `JSON` | Terjadwal |
+| **Kebencanaan** | Titik Rawan Banjir DAS Citarum & Cibeet | `GeoJSON` | Terjadwal |
+
+---
+
+## Quick Start (Lokal)
+
+Clone repositori, validasi dataset, dan jalankan portal web lokal:
+
+```bash
+git clone https://github.com/Karawang-Dev/open-karawang.git
+cd open-karawang
+
+# Validasi seluruh skema dataset
+npm run validate
+
+# Jalankan portal web & peta interaktif lokal
+npm run dev
+```
+
+Buka `http://localhost:3000/web/` di browser untuk melihat peta interaktif dan Data Explorer.
+
+---
+
+## Struktur Direktori
 
 ```text
 open-karawang/
-|-- api/        # Cloudflare Workers + Hono REST API
-|-- data/       # Dataset terkurasi (JSON, CSV, GeoJSON)
-|-- docs/       # Blueprint arsitektur, PRD, skema, dan roadmap
-|-- scripts/    # Skrip validasi skema, konversi, dan simplifikasi GeoJSON
-`-- web/        # Portal visualisasi peta & dokumentasi API (Astro)
+├── api/        # Cloudflare Workers + Hono REST API
+├── data/       # Dataset terkurasi (JSON, CSV, GeoJSON)
+├── docs/       # Blueprint arsitektur, PRD, skema, dan roadmap
+├── scripts/    # Skrip validasi skema & simplifikasi GeoJSON
+└── web/        # Portal visualisasi peta & Data Explorer
 ```
 
 ---
 
 ## Dokumentasi Blueprint
 
-Seluruh spesifikasi produk, arsitektur, skema data, dan roadmap pengerjaan tersedia di folder [`docs/`](./docs/00-index.md):
-
-- [00-index.md](./docs/00-index.md) — Ringkasan eksekutif & daftar dokumen
-- [01-prd.md](./docs/01-prd.md) — Product Requirements Document
-- [02-user-personas.md](./docs/02-user-personas.md) — Persona & User Journey
-- [03-system-architecture.md](./docs/03-system-architecture.md) — Arsitektur sistem & Tech Stack
-- [04-database-schema.md](./docs/04-database-schema.md) — ERD, struktur dataset, & kontrak API
-- [05-design-guidelines.md](./docs/05-design-guidelines.md) — Panduan desain portal web
-- [06-implementation-roadmap.md](./docs/06-implementation-roadmap.md) — Roadmap implementasi bertahap
+| Dokumen | Deskripsi |
+| :--- | :--- |
+| [00-index.md](./docs/00-index.md) | Ringkasan eksekutif & daftar dokumen |
+| [01-prd.md](./docs/01-prd.md) | Product Requirements Document |
+| [02-user-personas.md](./docs/02-user-personas.md) | Persona & User Journey |
+| [03-system-architecture.md](./docs/03-system-architecture.md) | Arsitektur sistem & Tech Stack |
+| [04-database-schema.md](./docs/04-database-schema.md) | ERD, struktur dataset, & kontrak API |
+| [05-design-guidelines.md](./docs/05-design-guidelines.md) | Panduan desain portal web |
+| [06-implementation-roadmap.md](./docs/06-implementation-roadmap.md) | Roadmap implementasi bertahap |
 
 ---
 
-## Lisensi & Kontribusi
+<div align="center">
 
-Proyek ini dikelola oleh komunitas **KarawangDev**. Kontribusi data, perbaikan skema, maupun pengembangan API dan portal web sangat terbuka melalui Pull Request.
+Dikelola oleh komunitas **[KarawangDev](https://github.com/Karawang-Dev)**. Kontribusi data dan kode sangat terbuka melalui Pull Request.
+
+</div>

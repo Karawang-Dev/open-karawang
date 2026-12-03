@@ -1,0 +1,20 @@
+[
+  {
+    "code": "321501",
+    "name": "Karawang Barat",
+    "area_km2": 33.68,
+    "postal_codes": ["41311", "41312", "41313", "41314", "41315", "41316"]
+  },
+  {
+    "code": "321502",
+    "name": "Pangkalan",
+    "area_km2": 94.37,
+    "postal_codes": ["41362"]
+  },
+  {
+    "code": "321503",
+    "name": "Telukjambe Timur",
+    "area_km2": 40.13,
+    "postal_codes": ["41361"]
+  }
+]

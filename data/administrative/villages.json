@@ -1,0 +1,23 @@
+[
+  {
+    "code": "3215011001",
+    "district_code": "321501",
+    "name": "Karawang Kulon",
+    "type": "kelurahan",
+    "postal_code": "41311"
+  },
+  {
+    "code": "3215011002",
+    "district_code": "321501",
+    "name": "Adiarsa Barat",
+    "type": "kelurahan",
+    "postal_code": "41313"
+  },
+  {
+    "code": "3215032001",
+    "district_code": "321503",
+    "name": "Sukaluyu",
+    "type": "desa",
+    "postal_code": "41361"
+  }
+]

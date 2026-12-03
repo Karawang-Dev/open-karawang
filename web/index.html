@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Karawang — Karawang Open Data &amp; Civic API</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #475569;
+      --subtle: #94A3B8;
+      --emerald: #059669;
+      --emerald-soft: #ECFDF5;
+      --blue: #2563EB;
+      --blue-soft: #EFF6FF;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.875rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      background: var(--emerald);
+      color: #fff;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .btn-gh {
+      background: var(--text);
+      color: #fff !important;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.825rem !important;
+    }
+    .btn-gh:hover { opacity: 0.9; }
+
+    /* Hero */
+    .hero-wrap {
+      background: radial-gradient(circle at 80% 10%, #ECFDF5 0%, transparent 45%),
+                  radial-gradient(circle at 15% 20%, #EFF6FF 0%, transparent 40%),
+                  var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 3rem;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; } }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid #A7F3D0;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 0.9rem;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+      max-width: 560px;
+    }
+    .hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--emerald);
+      color: #fff;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+    }
+    .cli-box {
+      background: #0F172A;
+      color: #E2E8F0;
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12);
+    }
+    .cli-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--subtle);
+      font-size: 0.75rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #1E293B;
+    }
+    .cli-line { color: #34D399; }
+    .cli-cmd { color: #F8FAFC; }
+
+    /* Main Container */
+    main { max-width: 1180px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.4rem;
+    }
+    .stat-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+    .stat-label { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+    .stat-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 0.15rem 0.45rem;
+      border-radius: 5px;
+    }
+    .stat-value { font-size: 1.85rem; font-weight: 700; letter-spacing: -0.02em; }
+    .stat-sub { font-size: 0.8rem; color: var(--subtle); margin-top: 0.2rem; }
+
+    /* Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .workspace { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .panel-header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .panel-title { font-size: 0.95rem; font-weight: 600; }
+    .panel-body { padding: 1.25rem; }
+    #map { height: 430px; width: 100%; border-radius: 8px; border: 1px solid var(--border); }
+
+    /* Tabs & JSON */
+    .tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .tab {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 0.35rem 0.7rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab:hover { border-color: var(--subtle); color: var(--text); }
+    .tab.active { background: var(--text); color: #fff; border-color: var(--text); }
+    .json-box {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      background: #0F172A;
+      color: #E2E8F0;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow: auto;
+      height: 380px;
+      line-height: 1.55;
+    }
+    .btn-copy {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.3rem 0.65rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .btn-copy:hover { background: var(--bg); }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--subtle);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon">OK</span>
+        <span>Open Karawang</span>
+      </a>
+      <div class="nav-links">
+        <a href="#map-section">Peta</a>
+        <a href="#explorer-section">Data Explorer</a>
+        <a href="https://github.com/Karawang-Dev/open-karawang" target="_blank" class="btn-gh">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero-wrap">
+    <div class="hero">
+      <div>
+        <span class="pill">v1.0-alpha &middot; Open Civic Data</span>
+        <h1>Data Terbuka Kabupaten Karawang untuk Developer</h1>
+        <p>
+          Akses data batas administratif (30 Kecamatan, 309 Desa), direktori kawasan industri, dan fasilitas publik dalam format JSON, CSV, dan GeoJSON yang bersih dan tervalidasi.
+        </p>
+        <div class="hero-actions">
+          <a href="#map-section" class="btn-primary">Jelajahi Peta</a>
+          <a href="#explorer-section" class="btn-secondary">Lihat Dataset JSON</a>
+        </div>
+      </div>
+
+      <div class="cli-box">
+        <div class="cli-header">
+          <span>Quick Start (Terminal)</span>
+          <span>bash</span>
+        </div>
+        <div><span class="cli-line">$</span> <span class="cli-cmd">git clone https://github.com/Karawang-Dev/open-karawang.git</span></div>
+        <div style="margin-top: 0.4rem;"><span class="cli-line">$</span> <span class="cli-cmd">cd open-karawang &amp;&amp; npm run validate</span></div>
+        <div style="margin-top: 0.4rem; color: #94A3B8;">[PASS] Semua dataset valid.</div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="stats">
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Kecamatan</span>
+          <span class="stat-tag">Target: 30</span>
+        </div>
+        <div class="stat-value" id="stat-districts">-</div>
+        <div class="stat-sub">data/administrative/districts.json</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Desa / Kelurahan</span>
+          <span class="stat-tag">Target: 309</span>
+        </div>
+        <div class="stat-value" id="stat-villages">-</div>
+        <div class="stat-sub">data/administrative/villages.json</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Kawasan Industri</span>
+          <span class="stat-tag">Active</span>
+        </div>
+        <div class="stat-value" id="stat-estates">-</div>
+        <div class="stat-sub">data/industrial/estates.json</div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel" id="map-section">
+        <div class="panel-header">
+          <span class="panel-title">Peta Kawasan Industri Karawang</span>
+          <span class="stat-tag">Leaflet &middot; OSM</span>
+        </div>
+        <div class="panel-body">
+          <div id="map"></div>
+        </div>
+      </div>
+
+      <div class="panel" id="explorer-section">
+        <div class="panel-header">
+          <div class="tabs">
+            <button class="tab active" onclick="showData('districts', this)">districts.json</button>
+            <button class="tab" onclick="showData('villages', this)">villages.json</button>
+            <button class="tab" onclick="showData('estates', this)">estates.json</button>
+          </div>
+          <button class="btn-copy" onclick="copyJson(this)">Copy JSON</button>
+        </div>
+        <div class="panel-body">
+          <pre class="json-box" id="json-preview">Memuat data...</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Open Karawang &mdash; Dikelola oleh komunitas <strong>KarawangDev</strong>.
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const datasets = {};
+    let currentKey = 'districts';
+
+    const map = L.map('map').setView([-6.365, 107.305], 12);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    async function loadAll() {
+      const [districts, villages, estates] = await Promise.all([
+        fetch('../data/administrative/districts.json').then(r => r.json()),
+        fetch('../data/administrative/villages.json').then(r => r.json()),
+        fetch('../data/industrial/estates.json').then(r => r.json())
+      ]);
+
+      datasets.districts = districts;
+      datasets.villages = villages;
+      datasets.estates = estates;
+
+      document.getElementById('stat-districts').textContent = districts.length;
+      document.getElementById('stat-villages').textContent = villages.length;
+      document.getElementById('stat-estates').textContent = estates.length;
+
+      estates.forEach(e => {
+        L.circleMarker([e.lat, e.lng], {
+          radius: 9,
+          fillColor: '#2563EB',
+          color: '#FFFFFF',
+          weight: 2,
+          opacity: 1,
+          fillOpacity: 0.9
+        })
+          .addTo(map)
+          .bindPopup(`<strong>${e.name}</strong><br/>Luas: ${e.area_ha} ha`);
+      });
+
+      document.getElementById('json-preview').textContent = JSON.stringify(districts, null, 2);
+    }
+
+    function showData(key, btn) {
+      currentKey = key;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('json-preview').textContent = JSON.stringify(datasets[key], null, 2);
+    }
+
+    function copyJson(btn) {
+      const text = JSON.stringify(datasets[currentKey], null, 2);
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = orig; }, 1500);
+      });
+    }
+
+    loadAll().catch(err => {
+      document.getElementById('json-preview').textContent = 'Gagal memuat data: ' + err.message;
+    });
+  </script>
+</body>
+</html>

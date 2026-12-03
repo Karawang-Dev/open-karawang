@@ -1,0 +1,34 @@
+[
+  {
+    "id": "kiic",
+    "name": "Karawang International Industrial City (KIIC)",
+    "district_code": "321503",
+    "area_ha": 1400,
+    "lat": -6.3667,
+    "lng": 107.2833
+  },
+  {
+    "id": "suryacipta",
+    "name": "Suryacipta City of Industry",
+    "district_code": "321503",
+    "area_ha": 1400,
+    "lat": -6.3889,
+    "lng": 107.3333
+  },
+  {
+    "id": "kim",
+    "name": "Kawasan Industri Mitra Karawang (KIM)",
+    "district_code": "321503",
+    "area_ha": 500,
+    "lat": -6.3958,
+    "lng": 107.3417
+  },
+  {
+    "id": "knic",
+    "name": "Karawang New Industry City (KNIC)",
+    "district_code": "321503",
+    "area_ha": 205,
+    "lat": -6.3750,
+    "lng": 107.2667
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "name": "open-karawang",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Karawang Open Data & Civic API",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "dev": "npx serve ."
+  }
+}
