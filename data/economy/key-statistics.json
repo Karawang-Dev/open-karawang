@@ -1,0 +1,41 @@
+{
+  "source": "BPS Kabupaten Karawang Dalam Angka 2026 (Tabel 0.1)",
+  "years": {
+    "2023": {
+      "population": 2526002,
+      "population_growth_pct": 1.19,
+      "life_expectancy_years": 74.9,
+      "unemployment_rate_pct": 8.95,
+      "poor_people_thousand": 187.20,
+      "poverty_rate_pct": 7.87,
+      "hdi": 73.25,
+      "grdp_current_trillion_idr": 290.92,
+      "economic_growth_pct": 5.40,
+      "gdp_per_capita_million_idr": 115.17
+    },
+    "2024": {
+      "population": 2554384,
+      "population_growth_pct": 1.12,
+      "life_expectancy_years": 75.16,
+      "unemployment_rate_pct": 8.04,
+      "poor_people_thousand": 187.80,
+      "poverty_rate_pct": 7.86,
+      "hdi": 73.82,
+      "grdp_current_trillion_idr": 309.84,
+      "economic_growth_pct": 4.20,
+      "gdp_per_capita_million_idr": 121.30
+    },
+    "2025": {
+      "population": 2581245,
+      "population_growth_pct": 1.05,
+      "life_expectancy_years": 75.57,
+      "unemployment_rate_pct": 7.99,
+      "poor_people_thousand": 169.803,
+      "poverty_rate_pct": 7.08,
+      "hdi": 74.59,
+      "grdp_current_trillion_idr": 337.24,
+      "economic_growth_pct": 5.06,
+      "gdp_per_capita_million_idr": 130.65
+    }
+  }
+}

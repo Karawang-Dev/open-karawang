@@ -410,6 +410,9 @@
             <button class="tab active" onclick="showData('districts', this)">districts.json</button>
             <button class="tab" onclick="showData('villages', this)">villages.json</button>
             <button class="tab" onclick="showData('estates', this)">estates.json</button>
+            <button class="tab" onclick="showData('disasters', this)">disasters.json</button>
+            <button class="tab" onclick="showData('health', this)">health.json</button>
+            <button class="tab" onclick="showData('economy', this)">economy.json</button>
           </div>
           <button class="btn-copy" onclick="copyJson(this)">Copy JSON</button>
         </div>
@@ -435,15 +438,21 @@
     }).addTo(map);
 
     async function loadAll() {
-      const [districts, villages, estates] = await Promise.all([
+      const [districts, villages, estates, disasters, health, economy] = await Promise.all([
         fetch('../data/administrative/districts.json').then(r => r.json()),
         fetch('../data/administrative/villages.json').then(r => r.json()),
-        fetch('../data/industrial/estates.json').then(r => r.json())
+        fetch('../data/industrial/estates.json').then(r => r.json()),
+        fetch('../data/civic/disasters-2025.json').then(r => r.json()),
+        fetch('../data/civic/health-summary-2025.json').then(r => r.json()),
+        fetch('../data/economy/key-statistics.json').then(r => r.json())
       ]);
 
       datasets.districts = districts;
       datasets.villages = villages;
       datasets.estates = estates;
+      datasets.disasters = disasters;
+      datasets.health = health;
+      datasets.economy = economy;
 
       function updateStat(key, count, target) {
         const pct = Math.min(100, Math.round((count / target) * 100));

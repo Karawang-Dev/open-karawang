@@ -1,20 +1,32 @@
 [
-  {
-    "code": "321501",
-    "name": "Karawang Barat",
-    "area_km2": 33.68,
-    "postal_codes": ["41311", "41312", "41313", "41314", "41315", "41316"]
-  },
-  {
-    "code": "321502",
-    "name": "Pangkalan",
-    "area_km2": 94.37,
-    "postal_codes": ["41362"]
-  },
-  {
-    "code": "321503",
-    "name": "Telukjambe Timur",
-    "area_km2": 40.13,
-    "postal_codes": ["41361"]
-  }
+  { "code": "321501", "name": "Pangkalan", "capital": "Ciptasari", "area_km2": 99.66, "altitude_m": 37.9, "distance_to_capital_km": 28.0, "villages_count": 8, "kelurahan_count": 0, "population_2025": 43205, "population_density_km2": 433.52 },
+  { "code": "321502", "name": "Tegalwaru", "capital": "Cintalaksana", "area_km2": 52.14, "altitude_m": 104.2, "distance_to_capital_km": 35.0, "villages_count": 9, "kelurahan_count": 0, "population_2025": 41095, "population_density_km2": 788.17 },
+  { "code": "321503", "name": "Ciampel", "capital": "Kutapohaci", "area_km2": 117.10, "altitude_m": 24.0, "distance_to_capital_km": 13.0, "villages_count": 7, "kelurahan_count": 0, "population_2025": 46141, "population_density_km2": 394.03 },
+  { "code": "321504", "name": "Telukjambe Timur", "capital": "Telukjambe", "area_km2": 47.21, "altitude_m": 22.5, "distance_to_capital_km": 5.0, "villages_count": 9, "kelurahan_count": 0, "population_2025": 136022, "population_density_km2": 2881.21 },
+  { "code": "321505", "name": "Telukjambe Barat", "capital": "Karangmulya", "area_km2": 70.92, "altitude_m": 22.5, "distance_to_capital_km": 10.0, "villages_count": 10, "kelurahan_count": 0, "population_2025": 58369, "population_density_km2": 823.03 },
+  { "code": "321506", "name": "Klari", "capital": "Duren", "area_km2": 73.65, "altitude_m": 29.0, "distance_to_capital_km": 13.0, "villages_count": 13, "kelurahan_count": 0, "population_2025": 216547, "population_density_km2": 2940.22 },
+  { "code": "321507", "name": "Cikampek", "capital": "Dawuan Tengah", "area_km2": 36.34, "altitude_m": 36.2, "distance_to_capital_km": 20.0, "villages_count": 10, "kelurahan_count": 0, "population_2025": 124802, "population_density_km2": 3434.29 },
+  { "code": "321508", "name": "Purwasari", "capital": "Sukasari", "area_km2": 32.15, "altitude_m": 23.4, "distance_to_capital_km": 18.0, "villages_count": 8, "kelurahan_count": 0, "population_2025": 88646, "population_density_km2": 2757.26 },
+  { "code": "321509", "name": "Tirtamulya", "capital": "Citarik", "area_km2": 46.52, "altitude_m": 24.0, "distance_to_capital_km": 28.0, "villages_count": 10, "kelurahan_count": 0, "population_2025": 52552, "population_density_km2": 1129.66 },
+  { "code": "321510", "name": "Jatisari", "capital": "Mekarsari", "area_km2": 55.34, "altitude_m": 31.2, "distance_to_capital_km": 38.0, "villages_count": 14, "kelurahan_count": 0, "population_2025": 84279, "population_density_km2": 1522.93 },
+  { "code": "321511", "name": "Banyusari", "capital": "Gembongan", "area_km2": 55.46, "altitude_m": 16.2, "distance_to_capital_km": 36.0, "villages_count": 12, "kelurahan_count": 0, "population_2025": 58390, "population_density_km2": 1052.83 },
+  { "code": "321512", "name": "Kotabaru", "capital": "Wancimekar", "area_km2": 33.31, "altitude_m": 41.9, "distance_to_capital_km": 25.0, "villages_count": 9, "kelurahan_count": 0, "population_2025": 145394, "population_density_km2": 4364.88 },
+  { "code": "321513", "name": "Cilamaya Wetan", "capital": "Mekarmaya", "area_km2": 78.17, "altitude_m": 8.9, "distance_to_capital_km": 36.0, "villages_count": 12, "kelurahan_count": 0, "population_2025": 82241, "population_density_km2": 1052.08 },
+  { "code": "321514", "name": "Cilamaya Kulon", "capital": "Sukamulya", "area_km2": 68.33, "altitude_m": 1.7, "distance_to_capital_km": 30.0, "villages_count": 12, "kelurahan_count": 0, "population_2025": 68632, "population_density_km2": 1004.42 },
+  { "code": "321515", "name": "Lemahabang", "capital": "Karangtanjung", "area_km2": 53.44, "altitude_m": 12.0, "distance_to_capital_km": 20.0, "villages_count": 11, "kelurahan_count": 0, "population_2025": 68390, "population_density_km2": 1279.75 },
+  { "code": "321516", "name": "Telagasari", "capital": "Talagasari", "area_km2": 105.70, "altitude_m": 13.2, "distance_to_capital_km": 12.0, "villages_count": 14, "kelurahan_count": 0, "population_2025": 72713, "population_density_km2": 687.92 },
+  { "code": "321517", "name": "Majalaya", "capital": "Majalaya", "area_km2": 33.54, "altitude_m": 18.2, "distance_to_capital_km": 10.0, "villages_count": 7, "kelurahan_count": 0, "population_2025": 92077, "population_density_km2": 2745.29 },
+  { "code": "321518", "name": "Karawang Timur", "capital": "Adiarsa Timur", "area_km2": 30.37, "altitude_m": 22.5, "distance_to_capital_km": 4.0, "villages_count": 4, "kelurahan_count": 4, "population_2025": 170076, "population_density_km2": 5600.13 },
+  { "code": "321519", "name": "Karawang Barat", "capital": "Tanjungmekar", "area_km2": 39.52, "altitude_m": 22.5, "distance_to_capital_km": 5.0, "villages_count": 0, "kelurahan_count": 8, "population_2025": 167826, "population_density_km2": 4246.61 },
+  { "code": "321520", "name": "Rawamerta", "capital": "Sukamerta", "area_km2": 50.32, "altitude_m": 9.2, "distance_to_capital_km": 12.0, "villages_count": 13, "kelurahan_count": 0, "population_2025": 56454, "population_density_km2": 1121.90 },
+  { "code": "321521", "name": "Tempuran", "capital": "Pancakarya", "area_km2": 93.57, "altitude_m": 5.6, "distance_to_capital_km": 26.0, "villages_count": 14, "kelurahan_count": 0, "population_2025": 67762, "population_density_km2": 724.19 },
+  { "code": "321522", "name": "Kutawaluya", "capital": "Waluya", "area_km2": 54.60, "altitude_m": 5.5, "distance_to_capital_km": 22.0, "villages_count": 12, "kelurahan_count": 0, "population_2025": 63664, "population_density_km2": 1166.01 },
+  { "code": "321523", "name": "Rengasdengklok", "capital": "Rengasdengklok Selatan", "area_km2": 37.68, "altitude_m": 7.9, "distance_to_capital_km": 20.0, "villages_count": 9, "kelurahan_count": 0, "population_2025": 120948, "population_density_km2": 3209.87 },
+  { "code": "321524", "name": "Jayakerta", "capital": "Jayamakmur", "area_km2": 43.50, "altitude_m": 5.7, "distance_to_capital_km": 27.0, "villages_count": 8, "kelurahan_count": 0, "population_2025": 70513, "population_density_km2": 1620.99 },
+  { "code": "321525", "name": "Pedes", "capital": "Payungsari", "area_km2": 66.05, "altitude_m": 7.0, "distance_to_capital_km": 31.0, "villages_count": 12, "kelurahan_count": 0, "population_2025": 82729, "population_density_km2": 1252.52 },
+  { "code": "321526", "name": "Cilebar", "capital": "Kertamukti", "area_km2": 71.93, "altitude_m": 1.6, "distance_to_capital_km": 27.0, "villages_count": 10, "kelurahan_count": 0, "population_2025": 47349, "population_density_km2": 658.26 },
+  { "code": "321527", "name": "Cibuaya", "capital": "Pejaten", "area_km2": 118.22, "altitude_m": 2.4, "distance_to_capital_km": 36.0, "villages_count": 11, "kelurahan_count": 0, "population_2025": 55302, "population_density_km2": 467.79 },
+  { "code": "321528", "name": "Tirtajaya", "capital": "Sabajaya", "area_km2": 105.40, "altitude_m": 6.0, "distance_to_capital_km": 37.0, "villages_count": 11, "kelurahan_count": 0, "population_2025": 73538, "population_density_km2": 697.70 },
+  { "code": "321529", "name": "Batujaya", "capital": "Batujaya", "area_km2": 75.19, "altitude_m": 4.0, "distance_to_capital_km": 41.0, "villages_count": 10, "kelurahan_count": 0, "population_2025": 83050, "population_density_km2": 1104.54 },
+  { "code": "321530", "name": "Pakisjaya", "capital": "Tanjungbungin", "area_km2": 68.38, "altitude_m": 6.0, "distance_to_capital_km": 56.0, "villages_count": 8, "kelurahan_count": 0, "population_2025": 42539, "population_density_km2": 622.10 }
 ]
